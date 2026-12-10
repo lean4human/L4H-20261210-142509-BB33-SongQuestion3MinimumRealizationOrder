@@ -24,6 +24,30 @@
           "value": "最小图阶衡量实现指定的完整归一化转移时间集合所需的顶点数。精确求值需要给出达到该阶的实现，并排除所有更小的图阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The source is nonstationary. Singleton complete classes qualify. A residue with zero sine has its Boolean true, while a zero denominator contributes no residue.",
+        "correspondence": {
+          "conclusion": "One total computable function gives an attained graph order and excludes all strictly smaller orders for each admissible decoded set.",
+          "correspondence": "Matrix witnesses on Fin n cover all connected finite simple unweighted mixed graphs up to relabeling. The exact code covers all admissible sets by cosine rationality and the sine sign.",
+          "definitions": "Sections 1 and 2 fix the mixed adjacency, transfer direction, complete class and minimum vertex period. Lemma 2.2 gives the normalized residues.",
+          "hypotheses": "The set is finite in ℝ/ℤ, contains zero and satisfies rationality of cos(2π(x−y)) for all pairs, on any real lifts.",
+          "reviewer": "site-review-b2RemizuTnqJthhdJKkMnbzZLp7XqI2tzWPd5WAVKgM",
+          "scope": "The frozen target formalizes the effective rule for Question 3 first sentence. Question 3 second sentence varies the set at sizes five and six, and has its own scope.",
+          "source_statement": "arXiv:2610.08333v1 §8, Question 3 first sentence, anchor Thmquestion3.p1.1, asks for the minimum order for each prescribed Λ."
+        },
+        "dependencies": "Source reasoning uses §§1–2, Theorem 1.1 and Lemma 2.2. Corollaries 6.9 and 7.2 concern construction support size and upper bounds respectively.",
+        "domains": "Real transfer times reduce to the real circle modulo integers after division by a positive minimum vertex period. Graph orders and code fractions use natural numbers.",
+        "evidence": {
+          "audit_sha256": "138a96ba956d227b094ba0655f47ec7cd4c985773a81ec82db95fb230c536537",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b90f487248cfb626ec7da453a8c2fabe6cb3715e3d87aaf355668f72ccaa6c9"
+        },
+        "nonvacuity": "Theorem 1.1(iv) implies (ii), giving connected oriented realizations with return phase +1 and thus connected mixed realizations for all admissible Λ.",
+        "preparer": "site-publication-ad6ed33895e6021bad74da89e6a4ae113e162d55",
+        "reviewer": "site-review-b2RemizuTnqJthhdJKkMnbzZLp7XqI2tzWPd5WAVKgM",
+        "source_sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc",
+        "target_digest": "38feb84d3585ac0c828c43c31119ccd710dd641a1214aef3e7a83b80b89df7a7"
+      },
       "source": {
         "authors": [
           "Xingkun Song"
@@ -34,7 +58,7 @@
         "revision": "ad6ed33895e6021bad74da89e6a4ae113e162d55",
         "sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38feb84d3585ac0c828c43c31119ccd710dd641a1214aef3e7a83b80b89df7a7"
     }
   }

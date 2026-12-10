@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is excluded by zero membership. Equal residues and different integer lifts of them give cosine one.",
+      "clause": "admissible-input",
+      "conclusion": "The admissibility predicate specifies the inputs to the exact graph-order question and is tested on the decoded set.",
+      "definitions": "AddCircle (1 : ℝ) is the real quotient by integer translation. Adding integers to either lift preserves cosine at angle 2π(x−y).",
+      "dependencies": "Theorem 1.1(i), (ii) and (iv) connect the pairwise condition and realization, with a connected oriented witness of return phase +1.",
+      "hypotheses": "The domain requires a finite subset of the circle, membership of zero, and the pairwise rational cosine condition of Theorem 1.1(iv).",
+      "nonvacuity": "The singleton containing zero satisfies the domain, so the universally quantified obligation has a concrete input.",
+      "quantifiers": "For every pair of real lifts x and y whose residues lie in Λ, there exists a rational value for the cosine of their difference angle.",
+      "scope_and_credit": "Song’s v1 Theorem 1.1 provides the input criterion. The selected optimization question is the first sentence of §8 Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal forbids loops and each unordered pair has a single edge status. There is no possible source at order zero.",
+      "clause": "connected-mixed-graph",
+      "conclusion": "The witnesses range over connected finite simple unweighted mixed graphs of the specified order, with arbitrary vertex relabeling.",
+      "definitions": "The zero diagonal, conjugate symmetry and four allowed entries encode absence, an undirected edge or one of the two arc orientations.",
+      "dependencies": "The paper’s §§1–2 specify finiteness, simple unweighted mixed edges and connectivity. Lean implements this on a labelled vertex set.",
+      "hypotheses": "The vertex set is finite of cardinality n and the underlying graph is connected through the nonzero off-diagonal entries.",
+      "nonvacuity": "A connected oriented witness supplied by Theorem 1.1(ii) qualifies because oriented graphs are mixed graphs with zero undirected edges.",
+      "quantifiers": "For each order n the realization predicate allows any permitted matrix on Fin n, together with a choice of source and minimum period.",
+      "scope_and_credit": "The first sentence of Question 3 minimizes over mixed graphs. The graph hypotheses have no global-periodicity, regularity or Cayley condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the evolution is the identity and the source transfers to itself. The real time domain includes negative times.",
+      "clause": "walk-and-transfer",
+      "conclusion": "The modulus-one entry criterion expresses transfer from a to b up to a scalar of modulus one, as in the source paper.",
+      "definitions": "The exponential is evaluated at −itH. The entry has row b and column a because the evolved state starts in basis vector e_a.",
+      "dependencies": "The equivalence uses the Hermitian matrix spectral theorem and the definitions in §2, especially (2.1) for directed time differences.",
+      "hypotheses": "Hermitian adjacency implies unitary evolution. A column of norm one with one entry of modulus one has every other entry zero.",
+      "nonvacuity": "Every admissible oriented realization from Theorem 1.1 uses the same evolution and transfer criterion.",
+      "quantifiers": "The evolution is evaluated at each real time t and the transfer predicate takes an ordered source a and destination b.",
+      "scope_and_credit": "Song gives the sign convention and the amplitude formula in §2. The target retains both the order of the indices and the minus sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A stationary source is excluded. A singleton complete class remains allowed at a nonstationary periodic source.",
+      "clause": "nonstationary-source-and-period",
+      "conclusion": "IsLeast places T in the positive return-time set and makes it at most every member, giving the paper’s minimum vertex period.",
+      "definitions": "An eigenspace contributes to the support exactly when one eigenvector has nonzero a coordinate, equivalent to nonzero projection of e_a.",
+      "dependencies": "The paper’s §2 gives the projection definition and positive return criterion, then identifies the return-time set as Tℤ.",
+      "hypotheses": "The source has at least two eigenvalues in its support and the return-time set contains a positive element allowing arbitrary unit phase.",
+      "nonvacuity": "Theorem 1.1 supplies a nonstationary periodic source even for the admissible singleton containing zero.",
+      "quantifiers": "The witness is a single source a and its least positive return time T. The two supported real eigenvalues are existential and distinct.",
+      "scope_and_credit": "The period belongs to the selected source as in Question 3. Global periodicity is the separate condition in Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The self-transfer at time zero contributes residue zero. Lemma 2.2 gives distinct residues per destination and shift under a source change.",
+      "clause": "exact-normalized-class",
+      "conclusion": "Equality with normalizedTimes gives both inclusion of every prescribed residue and exclusion of every additional transfer residue.",
+      "definitions": "Normalized time is the class of t/T modulo integers. The complete class consists of all destinations reached from the chosen source.",
+      "dependencies": "Lemma 2.2 in §2 identifies one residue per class vertex; taking its initial vertex as source gives x_a = 0.",
+      "hypotheses": "The normalization uses the least positive return period of the nonstationary source, with an existential destination across all vertices.",
+      "nonvacuity": "Theorem 1.1 guarantees exact realizations of this whole set for admissible inputs, including the singleton case.",
+      "quantifiers": "For each residue r, membership is equivalent to the existence of a real transfer time t and a destination b at that time.",
+      "scope_and_credit": "The fixed set in Question 3 first sentence is prescribed. The second sentence allows the normalized set to vary at each specified class size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero sine the Boolean is true. Duplicate codes or equivalent fractions leave the decoded set unchanged, and a zero denominator contributes nothing.",
+      "clause": "exact-residue-codes",
+      "conclusion": "Cosine and the sine half determine the circle point uniquely, and choosing a code per member represents every admissible finite Λ.",
+      "definitions": "Cosine plus one is p/q and b determines the sign half of the unit circle by recording whether sine is nonnegative.",
+      "dependencies": "The exact coding uses unit-circle trigonometry and Theorem 1.1(iv), while the Lean list and Boolean are formalization choices.",
+      "hypotheses": "Taking y = 0 in condition (iv) gives rational cosine. Adding one gives a nonnegative rational with a natural numerator and positive denominator.",
+      "nonvacuity": "For Λ consisting only of zero the list containing (2,1,true) represents it, since the cosine is one and the sine is zero.",
+      "quantifiers": "Each residue admitted by decode has witnesses x, p, q and b, with the triple belonging to the finite input list.",
+      "scope_and_credit": "The residue code is an input representation for this formalization. No rationality of the time residues themselves is required.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiple encodings of one admissible set produce equal orders by uniqueness of a least attainable order. Inadmissible outputs are unconstrained.",
+      "clause": "uniform-effective-rule",
+      "conclusion": "A positive answer supplies a computable rule with the claimed exact output on each admissible input, including all representations of a set.",
+      "definitions": "The rule has codomain ℕ and correctness relates its output to IsMinimumOrder for the exact set represented by the input list.",
+      "dependencies": "This clause depends on exact coding and both parts of IsMinimumOrder. Theorem 1.1 gives feasibility for admissible decoded sets.",
+      "hypotheses": "The implication restricts correctness to lists whose decoded set is admissible. The function itself is total on list inputs.",
+      "nonvacuity": "Admissible input lists exist, including a code for the singleton. Existence of realizations gives a meaningful minimization domain.",
+      "quantifiers": "There exists one function on all finite lists of TimeCode. Computability and correctness for every admissible decoded set are conjunctive.",
+      "scope_and_credit": "The paper poses the minimum question for arbitrary prescribed input. The frozen manuscript specifies the uniform exact rule interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty vertex sets have no possible source, and singleton complete classes at nonstationary periodic vertices remain in scope.",
+      "clause": "attainment",
+      "conclusion": "The result has an attainment witness at the stated order, thereby giving the exact set at that order.",
+      "definitions": "RealizableAtOrder uses a matrix on Fin n and requires exact equality with the full normalized transfer set.",
+      "dependencies": "The attained output is the first conjunct of IsMinimumOrder and uses the normalized-times definition from Lemma 2.2.",
+      "hypotheses": "The realization must be a connected unweighted simple mixed graph with a nonstationary periodic source as in the original definitions.",
+      "nonvacuity": "Theorem 1.1 supplies a connected oriented witness at some order for each admissible Λ, so the optimization domain is inhabited.",
+      "quantifiers": "For each admissible input, choose a graph, a source and a period at the order returned by the one rule.",
+      "scope_and_credit": "Song’s general realizability theorem gives feasibility. The proof obligation here attains the particular output of the exact graph-order rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number comparison includes zero and excludes equality, while the independent attainment conjunct handles equality.",
+      "clause": "exclusion-of-smaller-orders",
+      "conclusion": "No smaller order is realizable. Together with attainment this gives the minimum and forces representation-independent answers.",
+      "definitions": "The same realization predicate is used at m, with the graph, source, least period and exact residue set quantified inside it.",
+      "dependencies": "This uses IsMinimumOrder and the first conjunct of that predicate. The bounds after Question 3 establish selected feasible orders.",
+      "hypotheses": "The candidate order m is strictly smaller than n. The given residue set remains fixed throughout the universal comparison.",
+      "nonvacuity": "Realizability is guaranteed on the domain, so excluding smaller orders must be accompanied by a witness at the returned order.",
+      "quantifiers": "For each admissible input, the lower side ranges over every natural m strictly smaller than the output order n.",
+      "scope_and_credit": "The paper asks for a minimum in the first sentence of Question 3. The constructions of Corollary 7.2 give upper bounds for specified examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b90f487248cfb626ec7da453a8c2fabe6cb3715e3d87aaf355668f72ccaa6c9",
+  "repository": "lean4human/L4H-20261210-142509-BB33-SongQuestion3MinimumRealizationOrder",
+  "reviewer_operation": "site-review-b2RemizuTnqJthhdJKkMnbzZLp7XqI2tzWPd5WAVKgM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the entire first sentence of Song’s Question 3 at Thmquestion3.p1.1. It compares its finite set and pairwise rationality with Admissible, the connected mixed graph and complete normalized times with RealizableAtOrder, and the frozen exact-rule reading with the code domain, computability, attained output and universal exclusion of smaller orders. The next sentence sets separate cardinality-only minimizations. Theorem 1.1 gives feasibility, Lemma 2.2 fixes normalization, and the construction bounds in §8 are prior context.",
+  "source_digest": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc",
+  "target_id": "proposition"
+}
