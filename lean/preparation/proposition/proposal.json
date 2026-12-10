@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given a finite set $\\Lambda\\subset\\mathbb{R}/\\mathbb{Z}$ containing zero and satisfying condition (iv) of Theorem 1.1, what is the minimum order of a connected mixed graph realizing $\\Lambda$ as the set of normalized transfer times of a complete PST class?",
+      "id": "admissible-input",
+      "lean_fragment": "def SongQuestion3.Admissible (Λ : Set SongQuestion3.TimeCircle) : Prop :=\n  Λ.Finite ∧ 0 ∈ Λ ∧\n    ∀ x y : ℝ, (x : SongQuestion3.TimeCircle) ∈ Λ → (y : SongQuestion3.TimeCircle) ∈ Λ →\n      ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and unweighted. Their order is the number of vertices, and connectivity is that of the underlying undirected graph. The Hermitian adjacency matrix $H$ has zero diagonal. An undirected edge $ab$ gives $H_{ab}=H_{ba}=1$, an arc $a\\to b$ gives $H_{ab}=\\mathrm{i}$ and $H_{ba}=-\\mathrm{i}$, and a missing edge gives zero.",
+      "id": "connected-mixed-graph",
+      "lean_fragment": "  ∃ (H : Matrix (Fin n) (Fin n) ℂ) (diagonalZero : ∀ a, H a a = 0)\n      (a : Fin n) (T : ℝ),\n    H.IsHermitian ∧\n    (∀ b c, H b c = 0 ∨ H b c = 1 ∨ H b c = Complex.I ∨ H b c = -Complex.I) ∧\n    (SongQuestion3.underlyingGraph H diagonalZero).Connected ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $U_H(t)=\\exp(-\\mathrm{i}tH)$. Perfect state transfer (PST) from $a$ to $b$ at a real time $t$ means $U_H(t)e_a=\\gamma e_b$ for some $|\\gamma|=1$, equivalently $|U_H(t)_{ba}|=1$, where $e_a,e_b$ are standard basis vectors.",
+      "id": "walk-and-transfer",
+      "lean_fragment": "noncomputable def SongQuestion3.walk {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- The column at a reaches the coordinate line of b with unit phase. -/\ndef SongQuestion3.transfers {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ)\n    (a b : Fin n) : Prop :=\n  ‖SongQuestion3.walk H t b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A source $a$ is nonstationary when its eigenvalue support has at least two elements. It is periodic when it has a positive return to its own coordinate line, allowing a unit phase. Write $T$ for the least such positive return time.",
+      "id": "nonstationary-source-and-period",
+      "lean_fragment": "    (∃ θ ∈ SongQuestion3.support H a, ∃ η ∈ SongQuestion3.support H a, θ ≠ η) ∧\n    IsLeast {t : ℝ | 0 < t ∧ SongQuestion3.transfers H t a a} T ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete PST class includes every vertex reached by PST from $a$ at any real time, including $a$. Singleton classes at nonstationary periodic sources are included. A realization requires equality with the entire set\n$$\n\\Lambda=\\bigl\\{t/T+\\mathbb{Z}\\mid t\\in\\mathbb{R},\\ \\exists b\\in V,\\ |U_H(t)_{ba}|=1\\bigr\\}.\n$$",
+      "id": "exact-normalized-class",
+      "lean_fragment": "def SongQuestion3.normalizedTimes {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n)\n    (T : ℝ) : Set SongQuestion3.TimeCircle :=\n  {r | ∃ t : ℝ, (∃ b : Fin n, SongQuestion3.transfers H t a b) ∧\n    ((t / T : ℝ) : SongQuestion3.TimeCircle) = r}\n\n/-- A connected finite simple unweighted mixed graph of order n realizes Λ\n    at a nonstationary source with minimum positive return period T. -/\ndef SongQuestion3.RealizableAtOrder (Λ : Set SongQuestion3.TimeCircle) (n : ℕ) : Prop :=\n  ∃ (H : Matrix (Fin n) (Fin n) ℂ) (diagonalZero : ∀ a, H a a = 0)\n      (a : Fin n) (T : ℝ),\n    H.IsHermitian ∧\n    (∀ b c, H b c = 0 ∨ H b c = 1 ∨ H b c = Complex.I ∨ H b c = -Complex.I) ∧\n    (SongQuestion3.underlyingGraph H diagonalZero).Connected ∧\n    (∃ θ ∈ SongQuestion3.support H a, ∃ η ∈ SongQuestion3.support H a, θ ≠ η) ∧\n    IsLeast {t : ℝ | 0 < t ∧ SongQuestion3.transfers H t a a} T ∧\n    Λ = SongQuestion3.normalizedTimes H a T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A residue $x+\\mathbb{Z}$ is encoded by $(p,q,b)$ with $p,q$ natural numbers, $q>0$, $\\cos(2\\pi x)+1=p/q$, and the Boolean $b$ true exactly when $\\sin(2\\pi x)\\ge 0$. Each admissible $\\Lambda$ admits such a list since $0\\in\\Lambda$ and condition (iv) gives rational cosine for each residue.",
+      "id": "exact-residue-codes",
+      "lean_fragment": "abbrev SongQuestion3.TimeCode := ℕ × ℕ × Bool\n\ndef SongQuestion3.decode (codes : List SongQuestion3.TimeCode) : Set SongQuestion3.TimeCircle :=\n  {r | ∃ (x : ℝ) (p q : ℕ) (b : Bool), (p, q, b) ∈ codes ∧ 0 < q ∧\n    (x : SongQuestion3.TimeCircle) = r ∧\n    Real.cos (2 * Real.pi * x) + 1 = (p : ℝ) / (q : ℝ) ∧\n    (b = true ↔ 0 ≤ Real.sin (2 * Real.pi * x))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform exact rule for the minimum as a function of $\\Lambda$. For every admissible input,",
+      "id": "uniform-effective-rule",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ minimumOrder : List SongQuestion3.TimeCode → ℕ,\n    Computable minimumOrder ∧\n    ∀ codes : List SongQuestion3.TimeCode,\n      SongQuestion3.Admissible (SongQuestion3.decode codes) →\n        SongQuestion3.IsMinimumOrder (SongQuestion3.decode codes) (minimumOrder codes)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible input, show that a connected mixed graph of the returned order realizes exactly $\\Lambda$",
+      "id": "attainment",
+      "lean_fragment": "  SongQuestion3.RealizableAtOrder Λ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that no connected mixed graph of smaller order does so.",
+      "id": "exclusion-of-smaller-orders",
+      "lean_fragment": "  ∀ m : ℕ, m < n → ¬ SongQuestion3.RealizableAtOrder Λ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad6ed33895e6021bad74da89e6a4ae113e162d55",
+  "reading": {
+    "en": {
+      "contribution": "Give a total computable rule on exact codes and prove for every admissible set that the returned order is attained and that each smaller order is impossible.",
+      "credit": "Xingkun Song posed Question 3. Theorem 1.1 gives the realizability criterion, Lemma 2.2 gives the normalized-time correspondence and Corollary 7.2 gives example upper bounds.",
+      "motivation": "For a fixed full set of transfer times, the least graph order measures the number of vertices needed to realize that set in a connected mixed graph.",
+      "statement": "Given a finite set $\\Lambda\\subset\\mathbb{R}/\\mathbb{Z}$ containing zero and satisfying condition (iv) of Theorem 1.1, what is the minimum order of a connected mixed graph realizing $\\Lambda$ as the set of normalized transfer times of a complete PST class?\n\nGive a uniform exact rule for the minimum as a function of $\\Lambda$. For every admissible input, show that a connected mixed graph of the returned order realizes exactly $\\Lambda$ and that no connected mixed graph of smaller order does so.",
+      "title": "Song’s Question 3 on the minimum graph order for prescribed normalized transfer times"
+    },
+    "zh": {
+      "contribution": "给出对精确余类编码的全定义可计算规则，并对每个合格集合证明返回阶数可以达到且任何更小阶数均无法实现。",
+      "credit": "Xingkun Song 提出问题 3。定理 1.1 给出可实现性，引理 2.2 确立归一化时间与类内顶点的对应，推论 7.2 给出实例的图阶上界。",
+      "motivation": "给定完整的归一化转移时间集合，最小图阶衡量一张连通混合图实现该集合所需的顶点数。",
+      "statement": "给定有限集合 $\\Lambda\\subset\\mathbb{R}/\\mathbb{Z}$，包含零且满足定理 1.1 的条件 (iv)。在将 $\\Lambda$ 实现为某个完整完美态转移类的归一化转移时间集合的连通混合图中，最小图阶是多少？\n\n给出一条根据 $\\Lambda$ 确定最小图阶的统一精确规则。对每个合格输入，证明存在一张阶数等于输出值的连通混合图，其完整归一化时间集恰为 $\\Lambda$，并证明任何阶数更小的连通混合图均无法实现该集合。",
+      "title": "Song 问题 3 首句：实现指定归一化转移时间集合的最小图阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142509-BB33-SongQuestion3MinimumRealizationOrder",
+  "review_scope": {
+    "boundary_cases": "The source is nonstationary. Singleton complete classes qualify. A residue with zero sine has its Boolean true, while a zero denominator contributes no residue.",
+    "correspondence": {
+      "conclusion": "One total computable function gives an attained graph order and excludes all strictly smaller orders for each admissible decoded set.",
+      "correspondence": "Matrix witnesses on Fin n cover all connected finite simple unweighted mixed graphs up to relabeling. The exact code covers all admissible sets by cosine rationality and the sine sign.",
+      "definitions": "Sections 1 and 2 fix the mixed adjacency, transfer direction, complete class and minimum vertex period. Lemma 2.2 gives the normalized residues.",
+      "hypotheses": "The set is finite in ℝ/ℤ, contains zero and satisfies rationality of cos(2π(x−y)) for all pairs, on any real lifts.",
+      "reviewer": "site-review-b2RemizuTnqJthhdJKkMnbzZLp7XqI2tzWPd5WAVKgM",
+      "scope": "The frozen target formalizes the effective rule for Question 3 first sentence. Question 3 second sentence varies the set at sizes five and six, and has its own scope.",
+      "source_statement": "arXiv:2610.08333v1 §8, Question 3 first sentence, anchor Thmquestion3.p1.1, asks for the minimum order for each prescribed Λ."
+    },
+    "dependencies": "Source reasoning uses §§1–2, Theorem 1.1 and Lemma 2.2. Corollaries 6.9 and 7.2 concern construction support size and upper bounds respectively.",
+    "domains": "Real transfer times reduce to the real circle modulo integers after division by a positive minimum vertex period. Graph orders and code fractions use natural numbers.",
+    "nonvacuity": "Theorem 1.1(iv) implies (ii), giving connected oriented realizations with return phase +1 and thus connected mixed realizations for all admissible Λ.",
+    "preparer": "site-publication-ad6ed33895e6021bad74da89e6a4ae113e162d55",
+    "reviewer": "site-review-b2RemizuTnqJthhdJKkMnbzZLp7XqI2tzWPd5WAVKgM",
+    "source_sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc",
+    "target_digest": "38feb84d3585ac0c828c43c31119ccd710dd641a1214aef3e7a83b80b89df7a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song"
+    ],
+    "locator": "§8, Question 3, first sentence, HTML paragraph Thmquestion3.p1.1.",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song posed Question 3 and proved in Theorem 1.1 that each admissible set is realized by a connected oriented graph. Corollary 7.2 gives explicit upper bounds at two prescribed sets.",
+    "revision": "ad6ed33895e6021bad74da89e6a4ae113e162d55",
+    "sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc"
+  },
+  "source_digest": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc",
+  "sources": {
+    "README.md": {
+      "sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix.Norms.L2Operator\n\n/-- Normalized times are real numbers modulo the integers. -/\nabbrev SongQuestion3.TimeCircle := AddCircle (1 : ℝ)\n\n/-- The input to Question 3, with condition (iv) evaluated on real lifts. -/\ndef SongQuestion3.Admissible (Λ : Set SongQuestion3.TimeCircle) : Prop :=\n  Λ.Finite ∧ 0 ∈ Λ ∧\n    ∀ x y : ℝ, (x : SongQuestion3.TimeCircle) ∈ Λ → (y : SongQuestion3.TimeCircle) ∈ Λ →\n      ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ)\n\n/-- The underlying undirected graph of a Hermitian adjacency matrix. -/\ndef SongQuestion3.underlyingGraph {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (diagonalZero : ∀ a, H a a = 0) : SimpleGraph (Fin n) where\n  Adj a b := H a b ≠ 0 ∨ H b a ≠ 0\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro a ha\n    exact ha.elim (fun h => h (diagonalZero a)) (fun h => h (diagonalZero a))⟩\n\n/-- Eigenvalues whose eigenspaces have nonzero projection of the state at a. -/\ndef SongQuestion3.support {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n) : Set ℝ :=\n  {θ | ∃ w : Fin n → ℂ, H *ᵥ w = (θ : ℂ) • w ∧ w a ≠ 0}\n\n/-- The evolution uses the Hermitian adjacency matrix of the mixed graph. -/\nnoncomputable def SongQuestion3.walk {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- The column at a reaches the coordinate line of b with unit phase. -/\ndef SongQuestion3.transfers {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ)\n    (a b : Fin n) : Prop :=\n  ‖SongQuestion3.walk H t b a‖ = 1\n\n/-- All transfers from the chosen source contribute residues. -/\ndef SongQuestion3.normalizedTimes {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n)\n    (T : ℝ) : Set SongQuestion3.TimeCircle :=\n  {r | ∃ t : ℝ, (∃ b : Fin n, SongQuestion3.transfers H t a b) ∧\n    ((t / T : ℝ) : SongQuestion3.TimeCircle) = r}\n\n/-- A connected finite simple unweighted mixed graph of order n realizes Λ\n    at a nonstationary source with minimum positive return period T. -/\ndef SongQuestion3.RealizableAtOrder (Λ : Set SongQuestion3.TimeCircle) (n : ℕ) : Prop :=\n  ∃ (H : Matrix (Fin n) (Fin n) ℂ) (diagonalZero : ∀ a, H a a = 0)\n      (a : Fin n) (T : ℝ),\n    H.IsHermitian ∧\n    (∀ b c, H b c = 0 ∨ H b c = 1 ∨ H b c = Complex.I ∨ H b c = -Complex.I) ∧\n    (SongQuestion3.underlyingGraph H diagonalZero).Connected ∧\n    (∃ θ ∈ SongQuestion3.support H a, ∃ η ∈ SongQuestion3.support H a, θ ≠ η) ∧\n    IsLeast {t : ℝ | 0 < t ∧ SongQuestion3.transfers H t a a} T ∧\n    Λ = SongQuestion3.normalizedTimes H a T\n\n/-- A time residue is coded by a fraction for one plus its cosine and a\n    Boolean that records whether its sine is nonnegative. -/\nabbrev SongQuestion3.TimeCode := ℕ × ℕ × Bool\n\ndef SongQuestion3.decode (codes : List SongQuestion3.TimeCode) : Set SongQuestion3.TimeCircle :=\n  {r | ∃ (x : ℝ) (p q : ℕ) (b : Bool), (p, q, b) ∈ codes ∧ 0 < q ∧\n    (x : SongQuestion3.TimeCircle) = r ∧\n    Real.cos (2 * Real.pi * x) + 1 = (p : ℝ) / (q : ℝ) ∧\n    (b = true ↔ 0 ≤ Real.sin (2 * Real.pi * x))}\n\n/-- The claimed order is attained and every smaller graph order is excluded. -/\ndef SongQuestion3.IsMinimumOrder (Λ : Set SongQuestion3.TimeCircle) (n : ℕ) : Prop :=\n  SongQuestion3.RealizableAtOrder Λ n ∧\n    ∀ m : ℕ, m < n → ¬ SongQuestion3.RealizableAtOrder Λ m\n\n/-- A uniform effective answer to the first sentence of Song's Question 3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ minimumOrder : List SongQuestion3.TimeCode → ℕ,\n    Computable minimumOrder ∧\n    ∀ codes : List SongQuestion3.TimeCode,\n      SongQuestion3.Admissible (SongQuestion3.decode codes) →\n        SongQuestion3.IsMinimumOrder (SongQuestion3.decode codes) (minimumOrder codes)\n",
+    "state": "preparing",
+    "target_digest": "38feb84d3585ac0c828c43c31119ccd710dd641a1214aef3e7a83b80b89df7a7"
+  },
+  "target_id": "proposition"
+}
