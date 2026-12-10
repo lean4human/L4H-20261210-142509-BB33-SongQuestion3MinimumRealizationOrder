@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142509-BB33-SongQuestion3MinimumRealizationOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given a finite set $\\Lambda\\subset\\mathbb{R}/\\mathbb{Z}$ containing zero and satisfying condition (iv) of Theorem 1.1, what is the minimum order of a connected mixed graph realizing $\\Lambda$ as the set of normalized transfer times of a complete PST class?\n\nGive a uniform exact rule for the minimum as a function of $\\Lambda$. For every admissible input, show that a connected mixed graph of the returned order realizes exactly $\\Lambda$ and that no connected mixed graph of smaller order does so.",
+          "title": "Song’s Question 3 on the minimum graph order for prescribed normalized transfer times",
+          "value": "The minimum graph order measures how many vertices are needed for a prescribed full set of normalized transfer times. An exact answer must give both a realization at the stated order and an exclusion of every smaller order."
+        },
+        "zh": {
+          "statement": "给定有限集合 $\\Lambda\\subset\\mathbb{R}/\\mathbb{Z}$，包含零且满足定理 1.1 的条件 (iv)。在将 $\\Lambda$ 实现为某个完整完美态转移类的归一化转移时间集合的连通混合图中，最小图阶是多少？\n\n给出一条根据 $\\Lambda$ 确定最小图阶的统一精确规则。对每个合格输入，证明存在一张阶数等于输出值的连通混合图，其完整归一化时间集恰为 $\\Lambda$，并证明任何阶数更小的连通混合图均无法实现该集合。",
+          "title": "Song 问题 3 首句：实现指定归一化转移时间集合的最小图阶",
+          "value": "最小图阶衡量实现指定的完整归一化转移时间集合所需的顶点数。精确求值需要给出达到该阶的实现，并排除所有更小的图阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song"
+        ],
+        "locator": "§8, Question 3, first sentence, HTML paragraph Thmquestion3.p1.1.",
+        "path": "README.md",
+        "prior_credit": "Xingkun Song posed Question 3 and proved in Theorem 1.1 that each admissible set is realized by a connected oriented graph. Corollary 7.2 gives explicit upper bounds at two prescribed sets.",
+        "revision": "ad6ed33895e6021bad74da89e6a4ae113e162d55",
+        "sha256": "731a0ab56d63babeab563143c238655af8d4c3e2a263e86dc1c2e572a29d78cc"
+      },
+      "state": "preparing",
+      "target_digest": "38feb84d3585ac0c828c43c31119ccd710dd641a1214aef3e7a83b80b89df7a7"
+    }
+  }
 }
